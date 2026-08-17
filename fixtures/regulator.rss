@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Competition Regulator Media Releases (example fixture)</title>
+    <link>https://example.com/regulator/media-releases</link>
+    <description>Media releases from the competition regulator</description>
+    <item>
+      <title>Regulator issues guidance on subcontractor payment terms in infrastructure services</title>
+      <link>https://example.com/regulator/media-releases/2026-08-04-payment-terms-guidance</link>
+      <pubDate>Tue, 04 Aug 2026 09:00:00 +1000</pubDate>
+      <description>The regulator has published updated guidance on payment terms for subcontractors in the infrastructure services sector, effective from 1 January 2027.</description>
+    </item>
+    <item>
+      <title>Regulator clears proposed merger of two regional field services providers</title>
+      <link>https://example.com/regulator/media-releases/2026-08-10-merger-clearance</link>
+      <pubDate>Mon, 10 Aug 2026 09:00:00 +1000</pubDate>
+      <description>The regulator has cleared the proposed merger of two regional field services providers, finding no substantial lessening of competition.</description>
+    </item>
+  </channel>
+</rss>

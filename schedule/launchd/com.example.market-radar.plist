@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+launchd job for market-radar (macOS). Do not edit __REPO__ by hand: run
+schedule/launchd/install.sh, which substitutes it with your actual clone path
+and installs the result. See schedule/README.md for details.
+
+This runs `radar.yaml`, not `radar.yaml.example` - copy and edit your own
+config first (see the top-level README quick start).
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.example.market-radar</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>-lc</string>
+        <string>cd __REPO__ &amp;&amp; set -a &amp;&amp; source .env &amp;&amp; set +a &amp;&amp; exec python3 -m radar.run --config radar.yaml</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__REPO__</string>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>0</integer>
+        <key>Hour</key>
+        <integer>6</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>__REPO__/state/run.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>__REPO__/state/run.err.log</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

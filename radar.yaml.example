@@ -1,0 +1,133 @@
+# radar.yaml.example
+#
+# Copy this to radar.yaml and edit it for your own company. Every field has a
+# one-line comment. The example below uses a fictional company (Acme Services)
+# competing against fictional competitors, so you can run the whole pipeline
+# offline before you touch a single real URL.
+#
+# cp radar.yaml.example radar.yaml
+
+company:
+  name: "Acme Services"                    # your company's display name, used in prompts and the brief title
+  ticker: "ACM.AX"                         # optional exchange ticker, for your own announcements feed; omit if unlisted
+  aliases:                                 # other names/spellings worth matching in search queries
+    - "Acme"
+    - "Acme Services Ltd"
+
+sectors:                                   # the sectors you operate in, used to scope tender and keyword search
+  - "infrastructure services"
+  - "transport"
+  - "water utilities"
+
+competitors:                               # companies you track head-to-head
+  - name: "Northbridge Group"
+    newsroom_rss: "https://example.com/newsroom/rss"   # their newsroom/investor feed, if they have one
+    ticker: null                            # exchange ticker if listed, else null
+  - name: "Harbour Utilities"
+    newsroom_rss: "https://example.com/newsroom/rss"
+    ticker: "HBU.AX"
+  - name: "Southern Field Services"
+    newsroom_rss: null                      # no newsroom feed found; tracked via Google News query only
+    ticker: null
+
+clients:                                   # named clients worth a dedicated watch in the brief
+  - "State Transport Agency"
+  - "Regional Water Utility"
+  - "Federal Department"
+
+keywords:                                  # extra terms folded into trade-press relevance filtering
+  - "infrastructure services contract"
+  - "asset management panel"
+
+window_days: 7                             # only keep items published in the last N days
+
+sources:
+  # Your own company's newsroom / investor-relations RSS feed(s).
+  newsroom_rss:
+    - name: "company_newsroom"
+      url: "https://example.com/newsroom/rss"
+      fixture: "fixtures/newsroom.rss"      # used with --offline; ignored on a live run
+
+  # Each entry becomes a Google News RSS query, built at runtime by
+  # radar.fetch.google_news_query_url(). No API key needed, no guaranteed uptime
+  # either: see README design notes on why this is treated as best-effort.
+  google_news_queries:
+    - name: "company_direct"
+      query: '"Acme Services"'
+      fixture: "fixtures/google_news_company.rss"
+    - name: "competitor_northbridge"
+      query: '"Northbridge Group" infrastructure'
+      fixture: "fixtures/google_news_competitor.rss"
+    - name: "competitor_harbour"
+      query: '"Harbour Utilities"'
+      # no fixture: offline runs skip this one and print a note
+    - name: "competitor_southern"
+      query: '"Southern Field Services"'
+
+  # Government tender / contract-notice sources. AU/NZ examples below because
+  # that is where the original of this tool runs; swap for your own country
+  # using the same two adapter shapes (json / rss). Pointers for other
+  # countries are listed as comments, not wired up, since none of them were
+  # tested against live data for this repo.
+  tender_portals:
+    - name: "austender"                     # AusTender (Commonwealth, Australia)
+      type: "json"
+      url: "https://api.tenders.gov.au/ocds/findByDates/publishDate/{from}/{to}"
+      items_path: "releases"                # OCDS-shaped: releases is the list of records
+      field_map:
+        title: "tender.title"
+        url: "tender.id"
+        published: "date"
+        summary: "tender.description"
+      fixture: "fixtures/tenders_austender.json"
+      # Verify the exact path/shape against https://www.tenders.gov.au/help/ocds-api
+      # before relying on this in production: tender portal APIs change without notice.
+    - name: "gets_nz"                       # GETS (Government Electronic Tenders Service, New Zealand)
+      type: "rss"
+      url: "https://www.gets.govt.nz/ExternalIndex.htm?page=rss"
+      fixture: "fixtures/tenders_gets.rss"
+    # Other countries, same adapter shapes apply, not wired up here:
+    #   US  - SAM.gov Contract Opportunities:  https://open.gsa.gov/api/get-opportunities-public-api/
+    #   UK  - Contracts Finder:                https://www.contractsfinder.service.gov.uk/apidocumentation
+    #   EU  - TED (Tenders Electronic Daily):  https://ted.europa.eu/en/simap/ted-xml
+
+  # Exchange/ASX-style announcement feeds, for your own ticker and any listed
+  # competitors or clients.
+  exchange_announcements:
+    - name: "company_asx"
+      type: "json"
+      url: "https://example.com/asx-api/announcements?ticker=ACM"
+      items_path: "data"
+      field_map: {title: "headline", url: "url", published: "date"}
+      fixture: "fixtures/exchange_announcements.json"
+
+  # Trade press / industry publications relevant to your sectors.
+  trade_press_rss:
+    - name: "infra_trade_press"
+      url: "https://example.com/trade-press/feed"
+      fixture: "fixtures/trade_press.rss"
+
+  # Sector or competition regulator media releases.
+  regulator_rss:
+    - name: "competition_regulator"
+      url: "https://example.com/regulator/media-releases/rss"
+      fixture: "fixtures/regulator.rss"
+
+llm:
+  provider: "anthropic"                     # "anthropic", "openai", or "claude-cli" (no API key: see below)
+  model: "claude-haiku-4-5-20251001"        # swap for a stronger model if the weekly cost is worth it to you
+  max_tokens: 4000                          # cap on the synthesis response length (ignored by claude-cli)
+  # No funded API key? Set provider to "claude-cli" and model to a short CLI
+  # alias instead ("sonnet", "haiku", or "opus"). This shells out to a local,
+  # already-authenticated Claude Code installation and bills against your
+  # Claude subscription rather than API credits. See radar/synthesise.py.
+
+sinks:
+  reports_dir: "reports"                    # weekly brief markdown files land here, one per run
+  pipeline_log_md: "pipeline-log.md"        # human-readable running event log (markdown table, append-only)
+  pipeline_log_jsonl: "pipeline-log.jsonl"  # machine-readable running event log (one JSON object per line)
+  git:
+    enabled: false                          # set true to have run.py's caller commit reports_dir + logs (see README)
+    remote: null                            # e.g. "origin"; only push if this is set
+  telegram:
+    enabled: false                          # set true to ping a chat when a run finishes; needs env vars (.env.example)

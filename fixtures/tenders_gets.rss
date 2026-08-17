@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>GETS - Notices (example fixture)</title>
+    <link>https://example.com/gets/notices</link>
+    <description>Government Electronic Tenders Service notices</description>
+    <item>
+      <title>RFT: Water utility infrastructure inspection services, North Island</title>
+      <link>https://example.com/gets/notice/GETS-2026-3301</link>
+      <pubDate>Mon, 10 Aug 2026 08:00:00 +1200</pubDate>
+      <description>Regional Water Utility (NZ operations) is seeking an inspection services provider for North Island water infrastructure assets. Closes 5 September 2026.</description>
+    </item>
+    <item>
+      <title>Expression of interest: transport asset condition surveys</title>
+      <link>https://example.com/gets/notice/GETS-2026-3287</link>
+      <pubDate>Thu, 06 Aug 2026 08:00:00 +1200</pubDate>
+      <description>State Transport Agency (NZ operations) is calling for expressions of interest in a condition survey panel covering state highway assets.</description>
+    </item>
+  </channel>
+</rss>

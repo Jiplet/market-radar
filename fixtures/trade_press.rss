@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Infrastructure Trade Press (example fixture)</title>
+    <link>https://example.com/trade-press</link>
+    <description>Industry news for infrastructure services</description>
+    <item>
+      <title>Panel refresh season: what asset owners are asking for in 2026/27</title>
+      <link>https://example.com/trade-press/panel-refresh-2026-27</link>
+      <pubDate>Wed, 05 Aug 2026 07:00:00 +1000</pubDate>
+      <description>A round-up of panel refresh activity across water, transport, and social infrastructure asset owners, including emerging requirements around data reporting and safety performance.</description>
+    </item>
+    <item>
+      <title>Harbour Utilities announces AUD 18 million depot upgrade programme</title>
+      <link>https://example.com/trade-press/harbour-utilities-depot-upgrade</link>
+      <pubDate>Sun, 09 Aug 2026 07:30:00 +1000</pubDate>
+      <description>Harbour Utilities confirmed an AUD 18 million upgrade programme across three regional depots, to be delivered over 18 months by an incumbent field services provider.</description>
+    </item>
+  </channel>
+</rss>

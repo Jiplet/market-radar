@@ -1,0 +1,6 @@
+# market-radar has exactly one runtime dependency: a YAML parser for radar.yaml.
+# Everything else (fetch, synthesis, logging) is Python standard library.
+pyyaml>=6.0
+
+# Dev/test only, not needed to run the pipeline:
+pytest>=8.0

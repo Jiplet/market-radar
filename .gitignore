@@ -1,0 +1,33 @@
+# Secrets and local configuration: never commit
+.env
+.env.*
+!.env.example
+.guard-banlist.local
+your-org.md
+*.local.yaml
+*.local.yml
+*.local.json
+*.local.md
+/radar.yaml
+
+# Runtime output from your own real runs (the tracked examples/ directory is
+# separate and is not covered by this rule)
+/reports/
+/pipeline-log.md
+/pipeline-log.jsonl
+
+# Runtime state, logs, caches
+state/
+*.log
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environments
+.venv/
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>"Northbridge Group" infrastructure - Google News</title>
+    <link>https://news.google.com/rss/search?q=%22Northbridge+Group%22+infrastructure</link>
+    <description>Google News search results for "Northbridge Group" infrastructure</description>
+    <item>
+      <title>Northbridge Group loses Federal Department facilities contract to smaller rival</title>
+      <link>https://example.com/trade-press/northbridge-loses-federal-contract</link>
+      <pubDate>Mon, 10 Aug 2026 09:45:00 +1000</pubDate>
+      <description>Northbridge Group will not be retained as incumbent on the Federal Department facilities services panel when the current contract expires in December 2026, according to a source close to the process. Not confirmed by either party.</description>
+    </item>
+    <item>
+      <title>Northbridge Group announces restructure of field services division</title>
+      <link>https://example.com/business-wire/northbridge-restructure</link>
+      <pubDate>Fri, 07 Aug 2026 11:00:00 +1000</pubDate>
+      <description>Northbridge Group confirmed a restructure of its field services division, consolidating four regional business units into two, effective immediately.</description>
+    </item>
+  </channel>
+</rss>

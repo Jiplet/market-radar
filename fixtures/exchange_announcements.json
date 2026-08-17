@@ -1,0 +1,17 @@
+{
+  "ticker": "ACM",
+  "data": [
+    {
+      "headline": "Acme Services Limited - Half Year Results Presentation",
+      "url": "https://example.com/asx/ACM/announcements/2026-08-05-half-year-results",
+      "date": "2026-08-05T07:00:00+10:00",
+      "market_sensitive": true
+    },
+    {
+      "headline": "Acme Services Limited - Change in Substantial Holding",
+      "url": "https://example.com/asx/ACM/announcements/2026-08-07-substantial-holding",
+      "date": "2026-08-07T16:20:00+10:00",
+      "market_sensitive": false
+    }
+  ]
+}

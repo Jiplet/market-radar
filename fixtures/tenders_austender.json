@@ -1,0 +1,32 @@
+{
+  "uri": "https://example.com/ocds/findByDates/publishDate/2026-08-04/2026-08-11",
+  "publisher": {"name": "AusTender (example fixture)"},
+  "releases": [
+    {
+      "ocid": "ocds-example-0001",
+      "date": "2026-08-08T09:00:00Z",
+      "tag": ["tender"],
+      "tender": {
+        "id": "ATM-2026-00842",
+        "title": "Provision of asset management services - regional water infrastructure",
+        "description": "The Federal Department seeks a panel of providers for asset management services across regional water infrastructure assets. Estimated value AUD 15-25 million over 3 years.",
+        "status": "active",
+        "tenderPeriod": {"endDate": "2026-09-15T17:00:00+10:00"},
+        "procuringEntity": {"name": "Federal Department (example fixture)"}
+      }
+    },
+    {
+      "ocid": "ocds-example-0002",
+      "date": "2026-08-06T09:00:00Z",
+      "tag": ["tender"],
+      "tender": {
+        "id": "ATM-2026-00839",
+        "title": "Transport corridor maintenance panel refresh",
+        "description": "State Transport Agency is refreshing its maintenance services panel. Multiple lots across metropolitan and regional corridors.",
+        "status": "active",
+        "tenderPeriod": {"endDate": "2026-09-01T17:00:00+10:00"},
+        "procuringEntity": {"name": "State Transport Agency (example fixture)"}
+      }
+    }
+  ]
+}

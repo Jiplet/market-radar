@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>"Acme Services" - Google News</title>
+    <link>https://news.google.com/rss/search?q=%22Acme+Services%22</link>
+    <description>Google News search results for "Acme Services"</description>
+    <item>
+      <title>Acme Services wins Regional Water Utility asset management deal - Trade Press Weekly</title>
+      <link>https://example.com/trade-press/acme-water-utility-deal</link>
+      <pubDate>Tue, 11 Aug 2026 10:00:00 +1000</pubDate>
+      <description>Trade Press Weekly reports Acme Services has secured a multi-year asset management contract with Regional Water Utility, understood to be worth over AUD 40 million.</description>
+    </item>
+    <item>
+      <title>Acme Services flags further bolt-on acquisitions after strong half-year - Business Wire AU</title>
+      <link>https://example.com/business-wire/acme-acquisitions-outlook</link>
+      <pubDate>Thu, 06 Aug 2026 14:20:00 +1000</pubDate>
+      <description>Acme Services management said the company is actively evaluating bolt-on acquisitions in the transport services segment following a strong half-year result.</description>
+    </item>
+  </channel>
+</rss>
