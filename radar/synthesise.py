@@ -29,6 +29,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -182,11 +183,16 @@ def _call_claude_cli(prompt: str, model: str, timeout: int = 300) -> str:
             "Install Claude Code, or switch radar.yaml to llm.provider: anthropic or openai."
         )
     try:
+        # --setting-sources "" and a neutral cwd keep the operator's own CLAUDE.md,
+        # memory and project context out of the model's view: the brief should be
+        # built from the evidence in the prompt and nothing else.
         result = subprocess.run(
-            ["claude", "-p", prompt, "--model", model, "--output-format", "text"],
+            ["claude", "-p", prompt, "--model", model, "--output-format", "text",
+             "--setting-sources", ""],
             capture_output=True,
             text=True,
             timeout=timeout,
+            cwd=tempfile.gettempdir(),
         )
     except subprocess.TimeoutExpired as exc:
         raise RuntimeError(f"claude CLI call timed out after {timeout}s") from exc

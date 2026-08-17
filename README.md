@@ -196,8 +196,9 @@ simulation of "publishing right now."
 
 **Why a claude-cli backend exists alongside two API backends.** `_call_claude_cli`
 in `radar/synthesise.py` shells out to a local Claude Code installation
-(`claude -p <prompt> --model <alias> --output-format text`) instead of calling
-an API directly. It exists for the case where you have a Claude subscription
+(`claude -p <prompt> --model <alias> --output-format text --setting-sources ""`,
+run from a neutral directory so your own CLAUDE.md and memory stay out of the
+brief) instead of calling an API directly. It exists for the case where you have a Claude subscription
 but no funded API key: no credit balance to spend means no API call, but Claude
 Code usage is billed differently. It takes a short model alias ("sonnet",
 "haiku", "opus"), not the full API model string the other two backends expect,
